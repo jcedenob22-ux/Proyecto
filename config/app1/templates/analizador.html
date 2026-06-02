@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+     <title>Analizador de Números</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f8;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px;
+    }
+
+    h1 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+    }
+
+    form {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        width: 400px;
+    }
+
+    label {
+        font-size: 14px;
+        color: #555;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    button {
+        margin-top: 15px;
+        width: 100%;
+        padding: 10px;
+        background-color: #2c3e50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    button:hover{
+    background-color: #1a252f;
+}
+    .resultados {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    width: 400px;
+    margin-top: 20px;
+}
+
+.resultados p {
+    border-bottom: 1px solid #eee;
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.error {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-top: 10px;
+}
+    </style>
+</head>
+<body>
+    <h1>Analizador de Números</h1>
+<!--Inicia el formulario-->
+<form method="POST">
+    {% csrf_token %} <!--Protege el formulario de ataques externos-->
+    <label>Ingresa los números separados por comas:</label><!--
+Texto descriptivo que le indica al usuario qué debe escribir-->
+    <br>
+    <input type="text" name="numeros" placeholder="Ejemplo: 3,7,1,9,4" required>
+    <br><br>
+<label>Selecciona una operación:</label>
+ 
+<br>
+<select name="opcion">
+    <option value="todos">Todos</option>
+    <option value="suma">Suma</option>
+    <option value="promedio">Promedio</option>
+    <option value="mayor">Número mayor</option>
+    <option value="menor">Número menor</option>
+    <option value="pares">Números pares</option>
+    <option value="impares">Números impares</option>
+    <option value="cuadrados">Cuadrados</option>
+    <option value="un_digito">Un solo dígito</option>
+</select>
+    <!--Donde el usuario escribe los numeros -->
+    <br><br>
+    <button type="submit">Analizar</button>
+</form>
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+{% if resultado %}
+<div class="resultados">
+    <p>{{resultado}}</p>
+</div>
+{% endif %}
+</body>
+</html>
